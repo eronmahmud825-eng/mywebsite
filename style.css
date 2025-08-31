@@ -1,0 +1,394 @@
+/* ===========================
+   ULTRA DESIGN – GLOBAL THEME
+   =========================== */
+
+:root {
+    --bg1: #0f0f1a;
+    --bg2: #141428;
+    --accent: #7c5cff;
+    /* primary neon */
+    --accent-2: #00e0ff;
+    /* cyan glow */
+    --accent-3: #ffb86b;
+    /* warm accent */
+    --text: #f6f7fb;
+    --muted: #a9acc7;
+    --card: rgba(255, 255, 255, 0.06);
+    --card-strong: rgba(255, 255, 255, 0.10);
+    --border: rgba(255, 255, 255, 0.14);
+    --shadow: 0 10px 30px rgba(0, 0, 0, .45);
+    --radius-2xl: 20px;
+    --radius-xl: 16px;
+    --radius-lg: 12px;
+    --blur: 14px;
+    --speed: .28s;
+}
+
+* {
+    box-sizing: border-box
+}
+
+html,
+body {
+    height: 100%
+}
+
+body {
+    margin: 0;
+    font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, "Helvetica Neue", Arial, "Noto Sans", "Apple Color Emoji", "Segoe UI Emoji";
+    color: var(--text);
+    background: radial-gradient(1200px 800px at 10% -10%, #5f3bfe22, transparent 60%), radial-gradient(900px 700px at 110% 10%, #00e0ff1a, transparent 60%), linear-gradient(120deg, var(--bg1), var(--bg2));
+    min-height: 100%;
+    letter-spacing: .2px;
+}
+
+
+/* Subtle floating particles */
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background-image: radial-gradient(2px 2px at 12% 18%, #ffffff22 50%, transparent 51%), radial-gradient(2px 2px at 78% 36%, #ffffff18 50%, transparent 51%), radial-gradient(2px 2px at 34% 72%, #ffffff14 50%, transparent 51%), radial-gradient(2px 2px at 66% 82%, #ffffff12 50%, transparent 51%);
+    pointer-events: none;
+    animation: twinkle 8s linear infinite;
+    opacity: .6;
+}
+
+@keyframes twinkle {
+    0%,
+    100% {
+        transform: translateY(0)
+    }
+    50% {
+        transform: translateY(-6px)
+    }
+}
+
+
+/* ===========================
+   HEADINGS & LAYOUT
+   =========================== */
+
+h1,
+h2,
+h3 {
+    margin: 10px 0 16px
+}
+
+h1 {
+    font-size: clamp(28px, 4vw, 44px);
+    font-weight: 800;
+    text-align: center;
+    line-height: 1.05;
+    letter-spacing: .4px;
+    background: linear-gradient(90deg, #fff, #c7c8ff, #8eeaff);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    filter: drop-shadow(0 6px 20px #00000055);
+}
+
+
+/* Center wrapper used across pages */
+
+.container {
+    max-width: 1100px;
+    margin: 32px auto;
+    padding: 0 20px;
+}
+
+
+/* ===========================
+   BUTTONS (links or <button>)
+   =========================== */
+
+a,
+button {
+    appearance: none;
+    border: none;
+    text-decoration: none;
+    color: var(--text);
+    cursor: pointer;
+}
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 14px 20px;
+    min-width: 220px;
+    font-weight: 700;
+    font-size: 16px;
+    border-radius: var(--radius-xl);
+    background: linear-gradient(180deg, var(--card), var(--card-strong));
+    border: 1px solid var(--border);
+    backdrop-filter: blur(var(--blur));
+    box-shadow: var(--shadow), inset 0 1px 0 rgba(255, 255, 255, .05);
+    transition: transform var(--speed), box-shadow var(--speed), background var(--speed);
+}
+
+.btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 16px 40px rgba(124, 92, 255, .35);
+    background: linear-gradient(180deg, rgba(124, 92, 255, .18), rgba(0, 224, 255, .15));
+}
+
+.btn:active {
+    transform: translateY(0) scale(.98)
+}
+
+.btn--primary {
+    background: linear-gradient(135deg, rgba(124, 92, 255, .25), rgba(0, 224, 255, .25));
+    border-color: rgba(124, 92, 255, .6);
+    box-shadow: 0 10px 32px rgba(124, 92, 255, .35);
+}
+
+.btn--danger {
+    background: linear-gradient(135deg, #ff5f6d33, #ffc37133);
+    border-color: #ff8d6a;
+    box-shadow: 0 10px 32px rgba(255, 141, 106, .35);
+}
+
+
+/* Long warning button */
+
+.long-btn {
+    display: block;
+    width: min(820px, 92%);
+    margin: 26px auto 6px;
+    text-align: center;
+    padding: 18px 22px;
+    font-size: 18px;
+    letter-spacing: .5px;
+    border-radius: var(--radius-2xl);
+    background: linear-gradient(135deg, #ff5757aa, #ffae4088);
+    border: 1px solid #ff9f70;
+    box-shadow: 0 14px 40px rgba(255, 100, 80, .35);
+}
+
+
+/* Responsive button grid on home */
+
+.grid-buttons {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 16px;
+    align-items: stretch;
+}
+
+
+/* Icon inside buttons */
+
+.btn i {
+    display: inline-flex;
+    width: 28px;
+    height: 28px;
+    align-items: center;
+    justify-content: center;
+    font-style: normal;
+    /* for emoji */
+    filter: drop-shadow(0 6px 10px rgba(0, 224, 255, .2));
+}
+
+
+/* ===========================
+   CARDS (generic section box)
+   =========================== */
+
+.card {
+    background: linear-gradient(180deg, var(--card), var(--card-strong));
+    border: 1px solid var(--border);
+    border-radius: var(--radius-2xl);
+    backdrop-filter: blur(var(--blur));
+    box-shadow: var(--shadow);
+    padding: 22px;
+}
+
+
+/* ===========================
+   TABLES – glass + sticky head
+   =========================== */
+
+table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    margin: 20px auto 8px;
+    background: linear-gradient(180deg, rgba(255, 255, 255, .06), rgba(255, 255, 255, .02));
+    border: 1px solid var(--border);
+    border-radius: var(--radius-2xl);
+    overflow: hidden;
+    box-shadow: var(--shadow);
+}
+
+thead th {
+    position: sticky;
+    top: 0;
+    background: linear-gradient(180deg, rgba(124, 92, 255, .25), rgba(0, 224, 255, .15));
+    color: #ffffff;
+    text-transform: uppercase;
+    letter-spacing: .6px;
+}
+
+th,
+td {
+    padding: 14px 16px;
+    border-bottom: 1px solid rgba(255, 255, 255, .08);
+    text-align: center;
+}
+
+tbody tr:nth-child(even) {
+    background: rgba(255, 255, 255, .03)
+}
+
+tbody tr:hover {
+    background: rgba(124, 92, 255, .15);
+    transform: translateZ(0);
+    /* trigger GPU */
+}
+
+
+/* Tiny badge style if you want */
+
+.badge {
+    padding: .25rem .6rem;
+    border-radius: 999px;
+    background: rgba(0, 224, 255, .18);
+    border: 1px solid rgba(0, 224, 255, .55);
+    font-size: 12px;
+}
+
+
+/* ===========================
+   FORMS – inputs/selects
+   =========================== */
+
+form {
+    max-width: 900px;
+    margin: 24px auto
+}
+
+.form-card {
+    composes: card;
+}
+
+
+/* if you wrap forms in .card */
+
+input[type="text"],
+input[type="email"],
+select {
+    width: 100%;
+    padding: 14px 14px;
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--border);
+    background: rgba(255, 255, 255, .06);
+    color: var(--text);
+    outline: none;
+    transition: border var(--speed), box-shadow var(--speed), background var(--speed);
+}
+
+input::placeholder {
+    color: var(--muted)
+}
+
+input:focus,
+select:focus {
+    border-color: rgba(124, 92, 255, .85);
+    box-shadow: 0 0 0 4px rgba(124, 92, 255, .25);
+    background: rgba(124, 92, 255, .12);
+}
+
+
+/* Form buttons */
+
+button[type="submit"],
+button[type="reset"],
+.form-actions .btn {
+    margin-top: 10px;
+}
+
+
+/* Error text */
+
+.error {
+    color: #ff9f9f;
+    font-weight: 700;
+    margin: 6px 0 0;
+}
+
+
+/* ===========================
+   LINKS: back/home
+   =========================== */
+
+a.back-link {
+    display: inline-flex;
+    gap: 8px;
+    align-items: center;
+    padding: 10px 14px;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, .06);
+    border: 1px solid var(--border);
+    transition: background var(--speed), transform var(--speed);
+}
+
+a.back-link:hover {
+    background: rgba(124, 92, 255, .18);
+    transform: translateY(-1px)
+}
+
+
+/* ===========================
+   UTILITIES
+   =========================== */
+
+.center {
+    text-align: center
+}
+
+.mt-2 {
+    margin-top: 8px
+}
+
+.mt-3 {
+    margin-top: 14px
+}
+
+.mt-4 {
+    margin-top: 22px
+}
+
+.mb-2 {
+    margin-bottom: 8px
+}
+
+.mb-3 {
+    margin-bottom: 14px
+}
+
+.mb-4 {
+    margin-bottom: 22px
+}
+
+
+/* ===========================
+   MOBILE TWEAKS
+   =========================== */
+
+@media (max-width:640px) {
+    .btn {
+        min-width: unset;
+        width: 100%
+    }
+    .grid-buttons {
+        grid-template-columns: 1fr
+    }
+    th,
+    td {
+        padding: 12px 10px;
+        font-size: 14px
+    }
+}

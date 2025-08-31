@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Login - Football Management</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* Center login form */
+        
+        .login-container {
+            max-width: 400px;
+            margin: 100px auto;
+            padding: 30px;
+            border-radius: var(--radius-2xl);
+            background: linear-gradient(180deg, var(--card), var(--card-strong));
+            box-shadow: var(--shadow);
+            text-align: center;
+        }
+        
+        input[type="text"] {
+            width: 100%;
+            padding: 14px;
+            margin-bottom: 20px;
+            border-radius: var(--radius-lg);
+            border: 1px solid var(--border);
+            background: rgba(255, 255, 255, .06);
+            color: var(--text);
+            outline: none;
+        }
+        
+        input[type="text"]:focus {
+            border-color: rgba(124, 92, 255, .85);
+            box-shadow: 0 0 0 4px rgba(124, 92, 255, .25);
+            background: rgba(124, 92, 255, .12);
+        }
+        
+        .login-btn {
+            width: 100%;
+            padding: 14px;
+            font-weight: 700;
+            font-size: 16px;
+            border-radius: var(--radius-xl);
+            border: none;
+            cursor: pointer;
+            background: linear-gradient(135deg, rgba(124, 92, 255, .25), rgba(0, 224, 255, .25));
+            color: var(--text);
+            transition: all var(--speed);
+        }
+        
+        .login-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 16px 40px rgba(124, 92, 255, .35);
+        }
+        
+        .error-msg {
+            color: #ff5f5f;
+            font-weight: 700;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+
+<body>
+    <h1>Football Management Login</h1>
+    <div class="login-container">
+        <input type="text" id="codeInput" placeholder="Enter Code">
+        <button class="login-btn" onclick="checkCode()">Login</button>
+        <div id="errorMsg" class="error-msg"></div>
+    </div>
+
+    <script>
+        function checkCode() {
+            const code = document.getElementById("codeInput").value;
+            const errorMsg = document.getElementById("errorMsg");
+            if (code === "001") {
+                window.location.href = "index.html"; // correct code goes to index
+            } else {
+                errorMsg.textContent = "PLEASE CORRECT THE CODE";
+            }
+        }
+    </script>
+</body>
+
+</html>
